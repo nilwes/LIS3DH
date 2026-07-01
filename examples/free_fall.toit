@@ -14,8 +14,8 @@ main:
   interrupt := gpio.Pin INT1 --input
 
   bus := i2c.Bus
-    --sda=gpio.Pin SDA
-    --scl=gpio.Pin SCL
+    --sda=SDA
+    --scl=SCL
 
   device := bus.device lis3dh.I2C_ADDRESS
   sensor := lis3dh.Lis3dh device
