@@ -343,7 +343,9 @@ class Lis3dh:
     samples := ?
     while true:
       src := reg_.read-u8 FIFO_SRC_REG_
-      samples = src & 0b001_1111
+      // The number of samples only goes up to 31. A full FIFO has 32 samples and
+      // sets the overrun bit.
+      samples = (src & 0b0100_0000) != 0 ? 32 : (src & 0b0001_1111)
       if samples >= min-samples: break
 
     return List samples : read_acceleration
